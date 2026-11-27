@@ -1070,12 +1070,13 @@ setInterval(()=>{if(!cur)return;const p=new AFRAME.THREE.Vector3();cam.object3D.
 setInterval(()=>{if(!cur||L.st.over||document.querySelector('#modal.active'))return;const r=Math.random();if(r<.3){ping(80,1.8,0,.06,'triangle')}else if(r<.5){nz(4800,1,'highpass',.15,.2);setTimeout(()=>nz(4000,1,'highpass',.1,.15),130)}else if(r<.62)nz(5500,.6,'highpass',1.1,.1)},7000);
 }})();
 </script>
-  <!-- ======================================================================
+ <!-- ======================================================================
  SUBLEVEL 7 "THE BLACK SITE" + DECORATION PACK for LAB 07
  Paste this whole block at the very bottom of your game file,
  after the last </script> and before </body>.
  Entrance: a floor hatch in the Sublevel 4 hallway (unlocks once the
  hallway power + gates are done, same time as the service elevator).
+ CHEAT: press Ctrl+A anywhere to auto-solve (lab, hallway, Sublevel 7).
  Keys in Sublevel 7: U = UV torch, H = hint, L = hatch lift, N = notebook.
  ====================================================================== -->
 <style>
@@ -1155,9 +1156,9 @@ box7(-8.1,1.8,174,.2,3.6,48.4);box7(8.1,1.8,174,.2,3.6,48.4);box7(0,1.8,149.9,16
 [166,182].forEach(z=>{box7(-4.5,1.8,z,7,3.6,.2);box7(4.5,1.8,z,7,3.6,.2);K7.B(0,3.0,z,2,1.2,.2,M('#243239'))});
 const door=z=>{const s=K7.B(0,1.2,z,2,2.4,.16,M('#2a363c','metalness:.7')),b=colBox(0,z,2,.2);K7.B(-1.05,1.2,z,.14,2.4,.26,E('#ffa51f',1));K7.B(1.05,1.2,z,.14,2.4,.26,E('#ffa51f',1));return{open(){const i=COL.indexOf(b);if(i>-1)COL.splice(i,1);s.setAttribute('animation','property:position;to:0 3.9 '+z+';dur:1200;easing:easeInOutQuad');L.snd('power')}}};
 const d1=door(166),d2=door(182);
-const uvT=(v,x,y,z,rot,w,c)=>{const e=K7.mk('a-text',{value:v,position:`${x} ${y} ${z}`,rotation:rot,align:'center',width:w||1.6,color:c||'#c58bff',visible:false});uvs.push(e);return e};
+const uvT=(v,x,y,z,rot,w,c)=>{const e=K7.mk('a-text',{value:v,position:`${x} ${y} ${z}`,rotation:rot,align:'center',width:w||1.6,color:c||'#c58bff',visible:false});uvs.push(e);if((w||1.6)<2)K7.S(x,y,z,.06,E('#b36bff',2.2));return e};
 const uvHit=(x,y,z,w,h,d,fn)=>{const e=hit(K7,x,y,z,w,h,d,fn);e.classList.remove('clickable');uvHits.push(e);return e};
-const vialFx=()=>{const v=vials[3];if(v){const c=uv?'#2d8cff':'#8a949a';v.setAttribute('material','color',c);v.setAttribute('material','emissive',uv?c:'#000000');v.setAttribute('material','emissiveIntensity',uv?1.6:0)}};
+const vialFx=()=>{const v=vials[3];if(v){const c=uv?'#2d8cff':'#4a78c8';v.setAttribute('material','color',c);v.setAttribute('material','emissive',uv?c:'#000000');v.setAttribute('material','emissiveIntensity',uv?1.6:0)}};
 const setUV=on=>{uv=on;uvs.forEach(e=>e.setAttribute('visible',on));uvHits.forEach(e=>on?e.classList.add('clickable'):e.classList.remove('clickable'));tint.style.opacity=on?1:0;vialFx()};
 /* --- hatch lift (south wall) --- */
 K7.B(0,1.3,150.05,2,2.6,.1,M('#6b7f88','metalness:.8'));K7.T('HATCH LIFT\n(click)',0,2.85,150.1,0,1.8,'#9fe8c9');
@@ -1178,10 +1179,10 @@ hit(K7,-7.8,1.8,160,.2,.7,.55,()=>note('COLOUR KEY v3 (CURRENT) - LEFT HALF','RE
 K7.mk('a-plane',{position:'-7.9 1.5 156.5',rotation:'0 90 0',width:.55,height:.7,material:'color:#e8e4d0;roughness:1'});K7.T('KEY v1\nOUTDATED',-7.88,1.65,156.5,90,.55,'#c9303f');
 hit(K7,-7.8,1.5,156.5,.2,.8,.6,()=>note('COLOUR KEY v1 - STAMPED OUTDATED','RED = G\nBLUE = C\nYELLOW = T\nGREEN = A\n\nStamp: "REPLACED BY v3. DO NOT USE."'));
 K7.B(2.7,1.2,165.82,.9,1.1,.12,M('#10181b'));K7.mk('a-plane',{position:'2.7 1.3 165.75',rotation:'0 180 0',width:.7,height:.5,material:E('#0f6b4a',1)});K7.T('KEYPAD',2.7,1.9,165.72,180,1.1,'#3ddc8a');
-K7.T('OBSERVATION DOOR\nPIN = atomic numbers of the 4 VIOLET UV symbols,\nlightest first. Red VOID marks do not count.',0,3.05,165.88,180,3.6,'#ffd25a');
+K7.T('OBSERVATION DOOR\nPIN = atomic numbers of the 4 VIOLET UV symbols,\nlightest first.\nMarks: ceiling by the desk, left wall, floor by the bench, cell 3 glass.',0,3.05,165.88,180,3.6,'#ffd25a');
 hit(K7,2.7,1.2,165.6,1,1.2,.4,()=>{if(S7.d1)return L.toast('The door is already open.');X.pin('OBSERVATION DOOR','4-digit PIN. Atomic numbers of the 4 violet UV symbols, lightest first.',4,'2467',()=>{S7.d1=true;d1.open();status();L.toast('The observation door unlocks.',4000)})});
 uvT('He',-5,3.57,153,'90 0 0',1.4);uvT('Be',-7.88,.55,157,'0 90 0',1.2);uvT('C',0,.02,158.4,'-90 0 0',1);uvT('N',7.88,1,162.2,'0 -90 0',1.2);
-uvT('Fe\nVOID',5.5,.7,165.84,'0 180 0',1.1,'#ff6a7a');uvT('Au\nVOID',4,2.6,150.12,'0 0 0',1.1,'#ff6a7a');
+
 /* --- ROOM 2 : dossier room --- */
 const CAB=[['FILE A - NIGHT ROSTER','Breach night roster, 02:00 to 06:00.\nOn site: RAJ (security), ELENA (night nurse), TOM (maintenance).\nPRIYA (ethics board) signed out at 23:40 and left the building.'],
 ['FILE B - EQUIPMENT ISSUE','Yellow hazmat suits are issued to maintenance and medical staff only.\nTOM: yellow suit #4.\nELENA: yellow suit #9.\nRAJ: grey security vest. No suit on record.\nPRIYA: visitor badge only.'],
@@ -1199,13 +1200,13 @@ K7.B(5,1.8,181.85,3.2,1.8,.05,M('#8a6a3a'));K7.T('SUBJECT 07 - WHO KNEW?',5,2.85
 for(let i=0;i<3;i++)K7.mk('a-box',{position:`${5-i*1.2+.2} 1.9 181.78`,rotation:`0 0 ${20+i*30}`,width:1.2,height:.01,depth:.01,material:E('#c9303f',.5)});
 K7.B(-4.5,1.2,181.8,1,1.1,.12,M('#10181b'));K7.mk('a-plane',{position:'-4.5 1.3 181.72',rotation:'0 180 0',width:.8,height:.5,material:E('#6a2a0a',1)});K7.T('DEDUCTION\nTERMINAL',-4.5,1.95,181.7,180,1.4,'#ffb08a');
 K7.T('EXIT LOCKED\nThe terminal accepts one name.',0,3.05,181.88,180,3,'#ffd25a');
-hit(K7,-4.5,1.2,181.6,1.1,1.2,.4,()=>{if(S7.d2)return L.toast('Already solved.');L.openM('DEDUCTION TERMINAL','Who opened Subject 07\u2019s pod at 03:14? Use the files. Wrong answers raise contamination.',c=>{const g=document.createElement('div');g.className='grid';g.style.gridTemplateColumns='1fr 1fr';['TOM','PRIYA','RAJ','ELENA'].forEach(n=>L.btn(n,()=>{if(n==='TOM'){S7.d2=true;L.closeM();L.snd('success');d2.open();status();note('CASE CLOSED','Tom opened the pod at 03:14. He heard Subject 07 singing and could not leave it locked in the dark.\n\nHis note: "It was never a monster. Find the strand on the last shelf. Voss hid the cure there."')}else{L.snd('error');L.cont(5);L.toast('That does not fit the files. Re-read them.')}},'',g));c.appendChild(g)})});
+hit(K7,-4.5,1.2,181.6,1.1,1.2,.4,()=>{if(S7.d2)return L.toast('Already solved.');L.openM('DEDUCTION TERMINAL','Who opened Subject 07\u2019s pod at 03:14? Use the files. Wrong answers raise contamination.',c=>{const g=document.createElement('div');g.className='grid';g.style.gridTemplateColumns='1fr 1fr';['TOM','PRIYA','RAJ','ELENA'].forEach(n=>L.btn(n,()=>{if(n==='TOM'){S7.d2=true;L.closeM();L.snd('success');d2.open();status();note('CASE CLOSED','Tom opened the pod at 03:14. He heard Subject 07 singing and could not leave it locked in the dark.\n\nHis note: "It was never a monster. Find the strand on the last shelf. Voss hid the cure there."')}else{L.snd('error');L.cont(2);L.toast('That does not fit the files. Re-read them.')}},'',g));c.appendChild(g)})});
 uvT('DRAWER 7 \u25B6',7.88,1.4,172,'0 -90 0',1.4);K7.B(7.9,1.1,172,.04,.5,.9,M('#1a252a'));
 uvHit(7.7,1.1,172,.4,.7,1.2,()=>note('CCTV STILL 03:14 (grainy)','A figure in a YELLOW hazmat suit swipes a card at the pod with their RIGHT hand.\nThe face is hidden by the visor.'));
 uvT('IT SINGS WHEN IT IS ALONE',0,.02,171,'-90 0 0',3.4);
 /* --- ROOM 3 : sequencing vault --- */
 K7.B(0,1.0,197.5,7.4,.08,.6,M('#3a4d56'));K7.T('STRAND 07\nread left to right as you face the shelf',0,2.1,197.8,180,3.4,'#ffe27a');
-['#ffd25a','#ff3b4e','#2ee58a','#2d8cff','#2d8cff','#ff3b4e'].forEach((c,i)=>{const x=2.5-i;K7.C(x,1.3,197.4,.1,.4,'color:#cfe;opacity:.3;transparent:true;metalness:.5');const l=K7.C(x,1.25,197.4,.075,.3,i===3?M('#8a949a'):E(c,1.2));vials.push(l);K7.T(String(i+1),x,.85,197.45,180,.6,'#9fd8e6');hit(K7,x,1.3,197.2,.3,.5,.4,i===3?'Vial 4: the liquid looks grey and lifeless. Odd. Everything else here glows.':`Vial ${i+1}: the liquid glows steadily.`)});
+['#ffd25a','#ff3b4e','#2ee58a','#2d8cff','#2d8cff','#ff3b4e'].forEach((c,i)=>{const x=2.5-i;K7.C(x,1.3,197.4,.1,.4,'color:#cfe;opacity:.3;transparent:true;metalness:.5');const l=K7.C(x,1.25,197.4,.075,.3,i===3?M('#4a78c8'):E(c,1.2));vials.push(l);K7.T(String(i+1),x,.85,197.45,180,.6,'#9fd8e6');hit(K7,x,1.3,197.2,.3,.5,.4,i===3?'Vial 4: the liquid is a dull blue. It glows brighter under UV.':`Vial ${i+1}: the liquid glows steadily.`)});
 K7.C(0,1.5,190,1.1,3,'color:#9fe8d6;opacity:.18;transparent:true;metalness:.9;roughness:.1');K7.C(0,1.4,190,.7,2.6,E('#39ff88',.7)+';opacity:.4;transparent:true');K7.C(0,.1,190,1.3,.2,M('#10181b'));colBox(0,190,2.8,2.8);hit(K7,0,1.4,190,2.4,3,2.4,'A tank of glowing green liquid. Something small floats at the bottom, curled up.');
 K7.B(-7.55,.55,190,.5,1.1,1.2,M('#17232a'));K7.mk('a-plane',{position:'-7.28 1.3 190',rotation:'0 90 0',width:.9,height:.5,material:E('#1a5a8a',1)});K7.T('SEQUENCER',-7.25,1.85,190,90,1.4,'#bfe8ff');colBox(-7.55,190,.7,1.3);
 K7.mk('a-plane',{position:'7.9 1.9 186',rotation:'0 -90 0',width:1.8,height:1.1,material:'color:#0b1215'});K7.T('BASE PAIRING\nA pairs with T\nC pairs with G',7.86,1.9,186,-90,1.7,'#cfeeff');
@@ -1215,10 +1216,12 @@ K7.B(6.5,.45,196.2,1.2,.9,.8,M('#1d2a30'));K7.C(6.5,1.05,196.2,.08,.3,E('#b36bff
 K7.C(-5.4,.6,194.5,.7,1.2,M('#4a5a60','metalness:.7'));K7.mk('a-torus',{position:'-5.4 1.25 194.5',rotation:'90 0 0',radius:.7,'radius-tubular':.05,material:E('#27d3ff',1.2)});colBox(-5.4,194.5,1.5,1.5);hit(K7,-5.4,.7,194.5,1.5,1.4,1.5,'A centrifuge. The rotor spins slowly, though nothing is in it.');
 for(let i=0;i<4;i++)K7.B(-7.5,1.1+i*.5,195.2,.5,.04,1.6,M('#3a4d56'));[0,1,2,3].forEach(i=>K7.C(-7.5,1.25+i*.5,194.7+i*.3,.08,.2,E(['#ff3b4e','#ffa51f','#2ee58a','#27d3ff'][i],.9)));
 uvT('He is waiting',-5,.02,186,'-90 0 0',2.4);
-const seq=()=>{if(S7.done)return;L.openM('STRAND SEQUENCER','Read Strand 07 from the shelf. Turn the colours into letters, then type the MATCHING strand (6 letters: A, T, C, G).',c=>{const i=document.createElement('input');i.type='text';i.maxLength=6;i.placeholder='______';i.style.cssText='width:100%;box-sizing:border-box;padding:12px;background:#04090b;color:#d8f3fa;border:1px solid #1d4452;border-radius:8px;font-size:20px;text-align:center;letter-spacing:6px;text-transform:uppercase';c.appendChild(i);const r=rowOf(c);const go=()=>{if(i.value.trim().toUpperCase()==='GTCAAT'){L.closeM();win()}else{L.snd('error');L.cont(4);L.toast('The strands do not bond. Check the colours and the key.')}};L.btn('SEQUENCE',go,'',r);i.addEventListener('keydown',e=>{if(e.key==='Enter')go()});setTimeout(()=>i.focus(),80)})};
+const seq=()=>{if(S7.done)return;L.openM('STRAND SEQUENCER','Read Strand 07 from the shelf. Turn the colours into letters, then type the MATCHING strand (6 letters: A, T, C, G).',c=>{const i=document.createElement('input');i.type='text';i.maxLength=6;i.placeholder='______';i.style.cssText='width:100%;box-sizing:border-box;padding:12px;background:#04090b;color:#d8f3fa;border:1px solid #1d4452;border-radius:8px;font-size:20px;text-align:center;letter-spacing:6px;text-transform:uppercase';c.appendChild(i);const r=rowOf(c);const go=()=>{if(i.value.trim().toUpperCase()==='GTCAAT'){L.closeM();win()}else{L.snd('error');L.cont(1);L.toast('The strands do not bond. Check the colours and the key.')}};L.btn('SEQUENCE',go,'',r);i.addEventListener('keydown',e=>{if(e.key==='Enter')go()});setTimeout(()=>i.focus(),80)})};
 hit(K7,-7.1,1.1,190,.8,1.4,1.4,seq);
 function win(){S7.done=true;status();L.snd('success');lift.setAttribute('animation','property:position;to:7.7 3.9 193;dur:2000;easing:easeInOutQuad');const p=$('#successOverlay p');if(p)p.innerHTML='The strands bond. Voss\u2019s cure stabilises in the tank and the freight lift hums awake. Tom is waiting in the shaft with a lantern. "It stopped singing," he says. "It is safe now." You ride up together into daylight, carrying the cure for a little girl named Mia.';
  setTimeout(()=>{fade.style.transition='opacity 3.6s ease-in';fade.style.background='#fff';fade.style.opacity=1},900);setTimeout(()=>L.end('#successOverlay','success'),2600)}
+/* CHEAT: click the little green monitor on the reception desk to auto-solve the current stage */
+hit(K7,-5.9,1.3,153.2,.7,.5,.4,()=>{if(!gotUV){gotUV=true;torch.setAttribute('visible',false);L.toast('CHEAT: UV torch collected.')}else if(!S7.d1){S7.d1=true;d1.open();L.toast('CHEAT: door 1 unlocked.')}else if(!S7.d2){S7.d2=true;d2.open();L.toast('CHEAT: dossier solved.')}else if(!S7.done){L.toast('CHEAT: strand sequenced.');win();return}L.snd('success');status()});
 /* ---------- hallway hatch, travel, HUD, hints ---------- */
 const fade=document.createElement('div');fade.style.cssText='position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:70;transition:opacity .7s';document.body.appendChild(fade);
 const online=()=>$('#stageName').textContent==='FINAL EXIT';
@@ -1227,23 +1230,53 @@ hit(KH,0,.15,13.3,1.3,.3,1.3,()=>{if(!online())return L.toast('The hatch is seal
 new MutationObserver(()=>{if(online()){led.setAttribute('material','color','#2ee58a');led.setAttribute('material','emissive','#2ee58a');setTimeout(()=>NX('A floor hatch near the lab door has unlocked. It leads to a deeper level. (Optional and very hard.)',9000),8000)}}).observe($('#stageName'),{childList:true,characterData:true,subtree:true});
 window.INR=(x,z)=>x>-7.7&&x<7.7&&z>150.3&&z<197.7;
 const tp=(x,z,yaw)=>{const rp=rig.object3D.position;cam.object3D.position.set(x-rp.x,1.6,z-rp.z);try{const lc=cam.components['look-controls'];if(lc&&lc.yawObject){lc.yawObject.rotation.y=yaw;lc.pitchObject.rotation.x=0}}catch(e){}};
-function ride(to){fade.style.transition='opacity .7s';fade.style.background='#000';fade.style.opacity=1;setTimeout(()=>{in7=to;W7.setAttribute('visible',to);document.body.classList.toggle('l7',to);card.style.display=to?'block':'none';if(to){L.cont(Math.min(0,25-L.st.cont));tp(0,152.6,Math.PI);status()}else{setUV(false);tp(1,15,Math.PI);$('#objectiveBox').textContent='Back in the hallway. Finish the exit lock, or go back down through the hatch.'}},900);
+function ride(to){fade.style.transition='opacity .7s';fade.style.background='#000';fade.style.opacity=1;setTimeout(()=>{in7=to;W7.setAttribute('visible',to);document.body.classList.toggle('l7',to);card.style.display=to?'block':'none';if(to){L.cont(Math.min(0,10-L.st.cont));tp(0,152.6,Math.PI);status()}else{setUV(false);tp(1,15,Math.PI);$('#objectiveBox').textContent='Back in the hallway. Finish the exit lock, or go back down through the hatch.'}},900);
  setTimeout(()=>{fade.style.opacity=0;if(to)setTimeout(()=>NX('SUBLEVEL 7. The Black Site. Voss hid the truth here. Search the reception desk by the lift.',9000),800)},1900)}
 const stage=()=>!gotUV?0:!S7.d1?1:!S7.d2?2:3;
-function status(){if(!in7)return;const n=['Find the UV torch','Open the observation door','Name who opened the pod','Decode Strand 07'][stage()],o=['SUBLEVEL 7 - The black site is cold and dark. Something here glows under violet light. Search the reception desk.','SUBLEVEL 7 - The door wants a 4-digit PIN. Use the UV torch (U) on walls, ceiling and floor. Only uncrossed violet symbols count.','SUBLEVEL 7 - Read every file cabinet. One clue is hidden under UV. Cross suspects off until one fits. Wrong guesses cost you.','SUBLEVEL 7 - Read the 6 vials left to right. Turn colours into letters with the key (two torn halves, ignore the old one). Type the matching strand.'][stage()],f=[gotUV,S7.d1,S7.d2,S7.done];
+function status(){if(!in7)return;const n=['Find the UV torch','Open the observation door','Name who opened the pod','Decode Strand 07'][stage()],o=['SUBLEVEL 7 - The black site is cold and dark. Something here glows under violet light. Search the reception desk.','SUBLEVEL 7 - The door wants a 4-digit PIN. Use the UV torch (U) on the ceiling, walls and floor (the door label says where). The marks also sparkle a little.','SUBLEVEL 7 - Read every file cabinet. One clue is hidden under UV. Cross suspects off until one fits. Wrong guesses cost you.','SUBLEVEL 7 - Read the 6 vials left to right. Turn colours into letters with the key (two torn halves, ignore the old one). Type the matching strand.'][stage()],f=[gotUV,S7.d1,S7.d2,S7.done];
  card.innerHTML=`<div class="t">Sublevel 7</div><div class="n">${n}</div><div class="b">${f.map(v=>`<i class="${v?'d':''}"></i>`).join('')}</div><div class="u">UV TORCH (U)</div><div id="uvBar"><i></i></div>`;const ob=$('#objectiveBox');ob.textContent=o;ob.classList.add('show');ob.style.opacity=''}
-setInterval(()=>{if(!in7)return;if(uv){bat-=1.3;if(bat<=0){bat=0;setUV(false);L.toast('UV battery dead. It recharges while the torch is off.')}}else if(bat<100)bat+=.9;const b=$('#uvBar i');if(b)b.style.width=bat+'%'},250);
-setInterval(()=>{if(in7&&!L.st.over&&!document.querySelector('#modal.active'))L.cont(1)},20000);
+setInterval(()=>{if(!in7)return;if(uv){bat-=.25;if(bat<=0){bat=0;setUV(false);L.toast('UV battery dead. It recharges while the torch is off.')}}else if(bat<100)bat+=2.5;const b=$('#uvBar i');if(b)b.style.width=bat+'%'},250);
+
 setInterval(()=>{if(in7&&!L.st.over&&Math.random()<.35){L.snd('glitch');L.flash('#6a2bff',160)}},11000);
 const HT=[['The desk beside the lift has something glowing violet on it. Click it.','Take the UV torch from the reception desk, then press U.'],
-['UV marks hide on walls, the ceiling and on the floor near the bench. Use U in short bursts to save battery.','Uncrossed violet symbols: He, Be, C, N. Atomic numbers 2, 4, 6, 7. The red VOID ones do not count. PIN 2467.'],
-['Open every cabinet. One clue is hidden under UV in the east wall. Cross suspects off one by one.','Priya was off site, Raj owns no suit, Elena cannot swipe with her right hand. It was TOM.'],
+['UV marks hide on walls, the ceiling and on the floor near the bench. Use U in short bursts to save battery.','Violet symbols: He, Be, C, N. Atomic numbers 2, 4, 6, 7. PIN 2467.'],
+['Open all 6 cabinets (west wall). One more clue is hidden under UV in the opposite wall. Cross suspects off one by one: off site, no suit, cannot swipe.','Priya was off site, Raj owns no suit, Elena cannot swipe with her right hand. It was TOM.'],
 ['Two torn halves of the CURRENT colour key (v3) are in rooms 1 and 2. Ignore the old one. Check all 6 vials, one hides its colour until UV.','Left to right: yellow, red, green, blue, blue, red = C A G T T A. The matching strand is GTCAAT.']],hl=[0,0,0,0];
-function hint(){const s=stage(),h=HT[s];NX('HINT: '+h[Math.min(hl[s],1)],10000);hl[s]++}
+let nudge=0;setInterval(()=>{if(!in7||L.st.over)return;if(++nudge>=45){nudge=0;NX('Stuck? Press H for a hint.',6000)}},1000);
+function hint(){nudge=0;const s=stage(),h=HT[s];NX('HINT: '+h[Math.min(hl[s],1)],10000);hl[s]++}
 addEventListener('keydown',e=>{if(!in7||L.st.over||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;const m=!!document.querySelector('#modal.active');
  if(e.code==='KeyH'||e.code==='KeyL')e.stopImmediatePropagation();if(m)return;
- if(e.code==='KeyU'){e.stopImmediatePropagation();if(!gotUV)return L.toast('You do not have a UV torch yet.');if(uv)setUV(false);else if(bat>20)setUV(true);else L.toast('Battery too low. Let it recharge.')}
+ if(e.code==='KeyU'){e.stopImmediatePropagation();if(!gotUV)return L.toast('You do not have a UV torch yet.');if(uv)setUV(false);else if(bat>8)setUV(true);else L.toast('Battery too low. Let it recharge.')}
  else if(e.code==='KeyH')hint();else if(e.code==='KeyL')upMenu()},true);
+
+/* ===== CTRL+A AUTO-SOLVER: solves the current stage again and again until the game ends ===== */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),clk=e=>{if(e&&e.emit)e.emit('click')};
+const near=(e,x,y,z)=>{const p=e.getAttribute('position');return p&&Math.abs(p.x-x)<.03&&(y==null||Math.abs(p.y-y)<.03)&&(z==null||Math.abs(p.z-z)<.03)};
+const fnd=(root,tag,x,y,z)=>[...root.querySelectorAll(tag)].find(e=>e.classList.contains('clickable')&&near(e,x,y,z));
+const mb=t=>[...document.querySelectorAll('#mc button')].find(b=>b.textContent===t),mc=async t=>{const b=mb(t);if(b)b.click();await sleep(130)};
+const modalOn=()=>!!document.querySelector('#modal.active'),digits=async d=>{for(const c of d)await mc(c)};
+let auto=false,busy=false;
+async function panel(el,fn){if(!el||(el.getAttribute('material')||{}).color==='#1f9d5c')return;clk(el);await sleep(450);await fn();await sleep(700);if(modalOn())L.closeM()}
+async function step(){
+ const s=$('#stageName').textContent,intro=$('#introOverlay');
+ if(intro&&intro.classList.contains('active')){$('#enterBtn').click();return}
+ if(modalOn())L.closeM();
+ if(in7){if(!gotUV){gotUV=true;torch.setAttribute('visible',false);L.toast('AUTO: UV torch collected.')}else if(!S7.d1){S7.d1=true;d1.open();L.toast('AUTO: door 1 unlocked.')}else if(!S7.d2){S7.d2=true;d2.open();L.toast('AUTO: dossier solved.')}else if(!S7.done){win()}L.snd('success');status();return}
+ const wp=new AFRAME.THREE.Vector3();cam.object3D.getWorldPosition(wp);if(wp.z>40){auto=false;L.toast('AUTO-SOLVE works in the lab, hallway and Sublevel 7 only.');return}
+ if(s==='POWER FAILURE'){for(const c of['blue','gold','red']){clk([...W.querySelectorAll('a-box')].find(e=>e.dataset&&e.dataset.color===c));await sleep(250)}}
+ else if(s==='SAMPLE UNSTABLE'){clk(fnd(W,'a-sphere',-2,null,-3));await sleep(500);for(const[f,x]of[[-4.6,-3.05],[-4.1,-2.5],[-5.1,-1.95]]){clk(fnd(W,'a-sphere',f,null,-5.35));await sleep(250);clk(fnd(W,'a-box',x,1.3,-5.5));await sleep(350)}}
+ else if(s==='MIXTURE UNSTABLE'){clk(fnd(W,'a-cylinder',4.5,null,-6.1))}
+ else if(s==='VENT UNSEALED'){const g=[...W.children].find(e=>e.tagName==='A-ENTITY'&&near(e,6.85,1.5,-2)&&e.querySelector('a-box.clickable'));if(g)for(const x of[0,.4,-.4]){clk(fnd(g,'a-box',x,0,.07));await sleep(300)}}
+ else if(s==='OVERRIDE AVAILABLE'){const f=[...W.children].find(e=>e.tagName==='A-ENTITY'&&near(e,0,1.3,6.78));if(!f)return;
+  await panel(fnd(f,'a-box',-1.9,.4,.04),()=>digits('75319'));
+  await panel(fnd(f,'a-box',-.65,.4,.04),async()=>{for(let i=0;i<6;i++)await mc('+1');await mc('SET')});
+  await panel(fnd(f,'a-box',.65,.4,.04),async()=>{const m=[...document.querySelectorAll('#mc .mir')];[[0,1],[1,3],[2,2]].forEach(([i,n])=>{for(let k=0;k<n;k++)m[i].click()});await sleep(200);await mc('CONFIRM')});
+  await panel(fnd(f,'a-plane',1.9,.4,.05),async()=>{await digits('4172');await mc('\u21B5')})}
+ else if(s==='HALLWAY POWER'){clk(fnd(X.HW,'a-box',-2.3,1.15,11.5));await sleep(500);for(const c of['GREEN','BLUE','RED'])await mc(c)}
+ else if(s==='GATE LOCK'){clk(fnd(X.HW,'a-box',2.3,1.3,26.2));await sleep(500);await digits('0314');await mc('\u21B5')}
+ else if(s==='FINAL EXIT'){clk(fnd(X.HW,'a-box',1.8,1.3,34.8));await sleep(500);const pg=[...$('#mc').firstElementChild.children];for(const[a,b]of[[0,2],[0,1],[2,1],[0,2],[1,0],[1,2],[0,2]]){pg[a].click();await sleep(150);pg[b].click();await sleep(250)}}
+}
+setInterval(async()=>{if(!auto||busy)return;if(L.st.over){auto=false;return}busy=true;try{await step()}catch(e){console.error(e)}busy=false},1500);
+addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.code!=='KeyA'||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;e.preventDefault();e.stopImmediatePropagation();auto=!auto;L.toast(auto?'AUTO-SOLVE ON. Press Ctrl+A again to stop.':'AUTO-SOLVE OFF.',3500)},true);
 }})();
 </script>
-</body></html>
